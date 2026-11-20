@@ -1,0 +1,405 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>stereo-max/1Dmodalresonator</title>
+  </head>
+  <body>
+    <h1 align="center"><font face="Courier New, Courier, monospace"><br>
+      </font></h1>
+    <h1 align="center"><a href="max.html"><font face="Courier New,
+          Courier, monospace">stereo jack/max<br>
+        </font></a></h1>
+    <p><font face="Courier New, Courier, monospace"><br>
+      </font></p>
+    <p align="center"><font face="Courier New, Courier, monospace">1D-modal_resonator~<br>
+        <br>
+      </font></p>
+    <p align="left"><font face="Courier New, Courier, monospace"><br>
+        <font face="Times New Roman, Times, serif"> </font></font></p>
+    <font face="Times New Roman, Times, serif"> </font>
+    <table width="50%" cellspacing="2" cellpadding="10" border="4"
+      align="center">
+      <tbody>
+        <tr>
+          <td valign="top" align="left">
+            <div align="center"><font size="+2" face="Times New Roman,
+                Times, serif"><b>Modello di risuonatore monodimensionale
+                  in sintesi modale</b></font><font face="Times New
+                Roman, Times, serif"><br>
+              </font></div>
+            <div align="justify"><font face="Times New Roman, Times,
+                serif"><br>
+                Uno dei principi fondamentali della sintesi per modelli
+                fisici è la relazione tra un’<i>eccitazione</i> e una <i>risonanza</i>.
+                Un'eccitazione è un'azione che causa una vibrazione,
+                come lo sfregamento di un archetto, il colpo di una
+                bacchetta, o un flusso d'aria. La risonanza è la
+                risposta del corpo di uno strumento alla vibrazione
+                imposta dall’eccitazione. Dal punto di vista del <i>signal-processing</i>
+                il corpo risonante agisce come un <i>time-varying
+                  filter</i> sul segnale di eccitazione. In genere
+                l'eccitatore ha un comportamento non lineare e il
+                risuonatore ha un comportamento lineare (Curtis Roads, <i>The
+
+                  Computer Music Tutorial</i>).</font><br>
+              <font face="Times New Roman, Times, serif"> </font><br>
+              <font face="Times New Roman, Times, serif"> Per realizzare
+                il modello del risuonatore si è scelta nello specifico
+                la sintesi modale. Questa tecnica parte dalla premessa
+                che un oggetto in grado di produrre suono può essere
+                rappresentato come una collezione di sottostrutture
+                risonanti. Le sottostrutture rispondono a eccitazioni
+                applicate esternamente (forze, getti d'aria, pressione,
+                o movimenti). Quando messa in eccitazione ogni
+                sottostruttura ha una serie naturale di modi di
+                risonanza. Questi modi sono specifici per una
+                particolare struttura e dipendono da diversi fattori
+                fisici. La sintesi modale caratterizza ogni
+                sottostruttura come un set di dati modali composto da
+                (1) le frequenze e i coefficienti di smorzamento dei
+                modi di risonanza della sottostruttura e (2) un set di
+                coordinate che rappresentano la forma del modo di
+                vibrazione nello spazio. Quindi la vibrazione di uno
+                strumento può essere espressa come la somma del
+                contributo dei suoi modi (Curtis Roads, <i>The Computer
+                  Music Tutorial</i>). </font><br>
+              <font face="Times New Roman, Times, serif"> </font><br>
+              <font face="Times New Roman, Times, serif"> I dati modali
+                della struttura possono essere definiti con diverse
+                tecniche, basandosi per esempio sull'analisi spettrale
+                di risuonatori reali, oppure possono essere calcolati a
+                partire da parametri fisici, come nel caso del modello
+                illustrato in questo capitolo. In questo caso specifico
+                si è scelto di escludere la rappresentazione spaziale
+                dei modi, per ragioni di semplicità di implementazione.</font><br>
+            </div>
+            <font face="Times New Roman, Times, serif"> <br>
+            </font>
+            <hr width="100%" size="1">
+            <div align="center"><font face="Courier New, Courier,
+                monospace"><font face="Times New Roman, Times, serif"><b><font
+                      size="+2">I parametri del modello</font></b></font></font><br>
+            </div>
+            <div align="justify"><font face="Courier New, Courier,
+                monospace"><font face="Times New Roman, Times, serif"> <br>
+                  Questo modello si basa sull'utilizzo di filtri
+                  passa-banda risonanti. Questi filtri hanno due
+                  parametri: la frequenza di taglio (<math
+                    xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>n</mi></msub><annotation
+                        encoding="TeX">f_n</annotation></semantics></math>)
+                  e il <i>quality factor</i> (<math
+                    xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mi>n</mi></msub><annotation
+                        encoding="TeX">Q_n</annotation></semantics></math>),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  ai quali si aggiungono il guadagno del segnale in
+                  ingresso e quello del segnale in uscita. Un filtro di
+                  questo tipo con un <i>quality factor</i> molto alto
+                  (tra 300 e 3200) agisce come un risuonatore intonato
+                  su una singola frequenza. Frequenza di taglio e <i>quality
+
+
+                    factor</i> di ogni filtro corrispondono alle
+                  frequenze e ai coefficienti di smorzamento che
+                  costituiscono il set di dati modali del modello.
+                  Usando un banco di filtri passa-banda risonanti in
+                  parallelo è possibile simulare i modi di risonanza di
+                  risuonatori complessi, che possono venire eccitati da
+                  un qualunque segnale audio in ingresso nei filtri. </font></font><br>
+              <font face="Courier New, Courier, monospace"><font
+                  face="Times New Roman, Times, serif"> </font></font><br>
+              <font face="Courier New, Courier, monospace"><font
+                  face="Times New Roman, Times, serif"> Con lo scopo di
+                  controllare le proprietà spettrali di un risuonatore
+                  ottenuto in questo modo vengono definiti dei parametri
+                  globali che agiscono sull'intero banco di filtri e
+                  permettono all'utente di interfacciarsi con esso in
+                  modo intuitivo. Per scegliere le funzioni con cui
+                  calcolare il set di dati modali a partire da parametri
+                  tangibili è utile analizzare un risuonatore reale. In
+                  questo caso l'oggetto fisico che più si avvicina al
+                  modello ideale di risuonatore monodimensionale è la
+                  corda tesa. I parametri globali dovranno quindi
+                  permettere di approssimare le qualità spettrali di
+                  questo specifico risuonatore, ma dovranno anche
+                  permettere di alterarle.</font></font><br>
+              <font face="Courier New, Courier, monospace"><font
+                  face="Times New Roman, Times, serif"> I parametri
+                  usati nel modello sono illustrati nella tabella
+                  seguente.</font></font><br>
+              <font face="Courier New, Courier, monospace"> </font></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div align="center">
+      <table width="50%" cellspacing="2" cellpadding="2" border="4">
+        <tbody>
+          <tr>
+            <td colspan="2" valign="top" align="center"><font
+                face="Times New Roman, Times, serif"><b>Parametri</b></font><font
+                face="Times New Roman, Times, serif"><br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><math
+                  xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>0</mn></msub><annotation
+                      encoding="TeX">f_0</annotation></semantics></math><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">La
+
+
+
+
+
+
+
+
+
+
+
+                frequenza fondamentale del modello, stabilita dal
+                musicista.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><math
+                  xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>c</mi><mi>a</mi><mi>d</mi><mi>a</mi><mi>m</mi><mi>s</mi></mrow><annotation
+                      encoding="TeX">mcadams</annotation></semantics></math><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">Esponente
+
+
+
+
+
+
+
+
+
+
+
+                di espansione spettrale.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><math
+                  xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation
+                      encoding="TeX">K</annotation></semantics></math><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">"Elasticità"
+
+
+
+
+
+
+
+
+
+
+
+                del risuonatore.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif">attack<br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">Tempo
+
+
+
+
+
+                di attacco dell'envelope follower in millisecondi<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif">release<br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif"><font
+                  face="Times New Roman, Times, serif">Tempo di rilascio
+                  dell'envelope follower in millisecondi</font> </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><i>Qf</i><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif"><i>Quality
+
+
+
+
+
+                  factor</i> di base dei filtri passa-banda risonanti.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><i>Pposition</i><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">Posizione
+
+
+
+
+
+                di uno smorzatore puntiforme sulla lunghezza del
+                modello, normalizzata tra 0. e 1.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><i>Pforce</i><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">Efficenza
+
+
+
+
+
+                di uno smorzatore puntiforme sulla lunghezza del
+                modello.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><i>damping</i><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">Esponente
+
+
+
+
+
+                di smorzamento della risonanza in relazione alla
+                frequenza.<br>
+              </font></td>
+          </tr>
+          <tr>
+            <td valign="top"><font face="Times New Roman, Times, serif"><i>amplify</i><br>
+              </font></td>
+            <td valign="top"><font face="Times New Roman, Times, serif">Moltiplicatore
+
+
+
+
+
+                del segnale in uscita del modello.<br>
+              </font></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <table width="50%" cellspacing="2" cellpadding="2" border="4"
+      align="center">
+      <tbody>
+        <tr>
+          <td valign="top">
+            <div align="justify"><font face="Times New Roman, Times,
+                serif">Si nota come solo alcuni di questi parametri
+                siano davvero riconducibili al mondo fisico (come
+                <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>o</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow><annotation
+                      encoding="TeX">Position</annotation></semantics></math>,
+                <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>a</mi><mi>m</mi><mi>p</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow><annotation
+                      encoding="TeX">damping</annotation></semantics></math>),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                mentre altri (come
+                <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>0</mn></msub><annotation
+                      encoding="TeX">f_0</annotation></semantics></math>,
+                <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mi>f</mi></mrow><annotation
+                      encoding="TeX">Qf</annotation></semantics></math>)
+                sono invece termini astratti. Questa decisione è stata
+                presa per offrire un controllo adeguato al contesto
+                musicale. Per esempio si è ritenuto più utile poter
+                intonare il risuonatore indicando una frequenza precisa
+                con il parametro
+                <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mn>0</mn></msub><annotation
+                      encoding="TeX">f_0</annotation></semantics></math>,
+                invece di dover definire lunghezza, tensione e densità
+                del corpo del risuonatore.</font><br>
+            </div>
+            <font face="Times New Roman, Times, serif"> <br>
+            </font>
+            <hr width="100%" size="1">
+            <div align="center"><font size="+2" face="Times New Roman,
+                Times, serif"><b>Il calcolo del set di dati modali<br>
+                </b></font>
+              <div align="left">
+                <div align="justify"><font face="Times New Roman, Times,
+                    serif"><br>
+                    Lo schema a blocchi seguente illustra l'algoritmo
+                    con cui, partendo dai parametri precedentemente
+                    illustrait, è possibile calcolare il set di dati
+                    modali usati per il controllo di un banco di filtri
+                    passa-banda risonanti.</font><br>
+                </div>
+                <font face="Times New Roman, Times, serif"> <br>
+                </font>
+                <div align="center"><font face="Times New Roman, Times,
+                    serif"><img src="images/schema_a_blocchi.png"
+                      title="Schema a blocchi." alt="A block diagram
+                      that shows the necessary steps to calculate the
+                      modal data set." width="600" height="584"></font><br>
+                </div>
+              </div>
+            </div>
+            <font face="Courier New, Courier, monospace"><font
+                face="Times New Roman, Times, serif"> <br>
+              </font></font>
+            <hr width="100%" size="1">
+            <div align="center"><font size="+2"><b><font face="Times New
+                    Roman, Times, serif">Implementazione<br>
+                  </font></b></font>
+              <div align="justify"><font face="Times New Roman, Times,
+                  serif"><br>
+                  Il modello è stato implementato in Max usando
+                  l'ambiente di programmazione Gen. Una implementazione
+                  realizzata con questo sistema <br>
+                  è inclusa nel <a href="gppackage.html">gp.package</a>,
+                  un Package per Max.<br>
+                </font><font face="Courier New, Courier, monospace"><font
+                    face="Times New Roman, Times, serif"> </font></font></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <font face="Courier New, Courier, monospace"> </font>
+  </body>
+</html>
